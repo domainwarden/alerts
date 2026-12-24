@@ -1,0 +1,41 @@
+[
+  {
+    "domain": "example.org",
+    "checked_at": "2026-12-02T08:00:00Z",
+    "first_visit": false,
+    "changes": [
+      {
+        "kind": "name servers",
+        "level": "urgent",
+        "old": [
+          "ns1.example-host.net",
+          "ns2.example-host.net"
+        ],
+        "new": [
+          "ns1.unknown-host.example",
+          "ns2.unknown-host.example"
+        ],
+        "reason": "whoever controls the name servers controls the whole address"
+      },
+      {
+        "kind": "addresses",
+        "level": "notice",
+        "old": [
+          "192.0.2.10",
+          "192.0.2.11"
+        ],
+        "new": [
+          "203.0.113.77"
+        ],
+        "reason": "visitors now reach completely different computers"
+      },
+      {
+        "kind": "stellar.toml",
+        "level": "could not check",
+        "old": null,
+        "new": null,
+        "reason": "the site answered 503 Service Unavailable"
+      }
+    ]
+  }
+]

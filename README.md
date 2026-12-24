@@ -2,7 +2,7 @@
 
 **Tells a Stellar project quickly when its own web address changes.**
 
-![Status](https://img.shields.io/badge/status-planned-lightgrey.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** planned. There is no code or data here yet. Work starts when the main tool can list changes between two snapshots. The main project is [domainwarden/domainwarden](https://github.com/domainwarden/domainwarden).
 
@@ -10,17 +10,54 @@
 
 If an address is hijacked, every minute counts. The person who can say "that was not us" is somebody in the project, so the message must reach them fast and through a channel the attacker does not control.
 
-## What we are building
+## Try it
+
+You need [Go](https://go.dev/dl/) 1.25 or newer. This prints a message for an invented change and sends nothing:
+
+```bash
+git clone https://github.com/domainwarden/alerts
+cd alerts
+go run ./cmd/alerts send --sample
+```
+
+```text
+--- to EXAMPLE_ORG_WEBHOOK
+domainwarden: example.org, checked 2026-12-02 08:00 UTC
+
+URGENT: name servers changed
+  before: ns1.example-host.net, ns2.example-host.net
+  now:    ns1.unknown-host.example, ns2.unknown-host.example
+  why it matters: whoever controls the name servers controls the whole address
+...
+```
+
+## Send real messages
+
+1. Create an incoming webhook in Slack or Mattermost.
+2. Copy `contacts.example.json` to `contacts.json`. For each domain, write the **name** of an environment variable, not the webhook address itself. The address is a secret.
+3. Set the variable, then run both programs on a schedule:
+
+```bash
+export EXAMPLE_ORG_WEBHOOK=...    # the secret address
+domainwarden check --json --list domains.txt | alerts send
+```
+
+Add `--print` to see the messages without sending them. The text format is Slack's. We have tested it against a local test server, not yet against Slack itself.
+
+## What it does
 
 A small program that takes changes from [domainwarden](https://github.com/domainwarden/domainwarden) and sends them to the contact each project chose.
 
 | Level | Example | What happens |
 |---|---|---|
-| Urgent | Name servers changed | Sent at once, and repeated until somebody answers |
+| Urgent | Name servers changed | Sent at once. Repeating it until somebody answers is planned |
 | Notice | An account in `stellar.toml` changed | Sent at once |
-| Quiet | A certificate was renewed as usual | Saved for a weekly summary |
+| Quiet | One of several server addresses changed | Counted, not sent. A weekly summary is planned |
+| Could not check | The site did not answer | Sent once when it starts, and again only after it worked in between |
 
-## How it fits together
+## The plan for answers
+
+Today the program only sends. Later, a project should be able to answer:
 
 ```mermaid
 sequenceDiagram
@@ -40,37 +77,41 @@ sequenceDiagram
 
 ## Decisions and why
 
-- **At least one channel outside the watched address.** If `example.org` is hijacked, mail to `security@example.org` may go to the attacker. The program will warn a project that chooses only such an address.
+- **At least one channel outside the watched address.** If `example.org` is hijacked, mail to `security@example.org` may go to the attacker. The program warns when a contact is inside the watched address.
 - **Levels decide the noise.** People turn off a tool that cries wolf.
+- **Saved first, sent second.** domainwarden reports a change only once. If the network is down at that moment, the message waits in `state.json` and goes out next time.
+- **A failed check is news.** If the check gives no results, the maintainer hears about it, because silence would look like good news.
 - **An answer needs proof.** An attacker must not be able to reply "this was us". How to prove it is the first question to settle.
 
-## First version
+## What works and what does not
 
-It is finished when all of these are true:
+| Works | Not yet |
+|---|---|
+| A message for every urgent change and notice | Repeating an urgent message |
+| One channel: a webhook in Slack's format | Discord, Telegram and email |
+| Never the same news twice, and nothing lost when sending fails | Answers |
+| A warning when a contact is inside the watched address | A weekly summary of quiet changes |
 
-- [ ] It reads saved changes and gives each one a level.
-- [ ] It can print the message instead of sending it.
-- [ ] One channel works, through a web request.
-- [ ] It warns when the only contact is inside the watched address.
-- [ ] The same change is not sent twice, except for urgent repeats.
+Do not run two copies with the same `state.json` at the same time.
 
-Planned layout:
+## Project structure
 
 ```text
-cmd/alerts/          command line
-internal/levels/     how urgent is this change?
-internal/channels/   one file per channel
-testdata/            saved changes
+cmd/alerts/          command line and contacts
+internal/notes/      which changes deserve a message, and the text
+internal/outbox/     remembers what was sent and keeps what was not
+internal/channel/    one file per channel
+internal/sample/     invented results, the same as domainwarden's own sample
 ```
 
-Planned language: Go, to match the main tool.
+The level of a change comes from domainwarden. This program never changes it.
 
 ## Roadmap
 
 | Stage | Work |
 |---|---|
-| 1 | Levels and printed messages |
-| 2 | First channel |
+| 1 (done) | Printed messages and the first channel |
+| 2 | Repeated urgent messages |
 | 3 | Answers that can be proved |
 | 4 | More channels and weekly summaries |
 

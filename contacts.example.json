@@ -1,0 +1,6 @@
+{
+  "maintainer": "MAINTAINER_WEBHOOK",
+  "domains": {
+    "example.org": "EXAMPLE_ORG_WEBHOOK"
+  }
+}
