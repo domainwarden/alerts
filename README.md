@@ -2,7 +2,7 @@
 
 **Tells a Stellar project quickly when its own web address changes.**
 
-[![CI](https://github.com/domainwarden/alerts/actions/workflows/ci.yml/badge.svg)](https://github.com/domainwarden/alerts/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/domainwarden/alerts/actions/workflows/ci.yml/badge.svg)](https://github.com/domainwarden/alerts/actions/workflows/ci.yml) [![Malware check](https://github.com/domainwarden/alerts/actions/workflows/malware.yml/badge.svg)](https://github.com/domainwarden/alerts/actions/workflows/malware.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the program works with one kind of channel, a webhook in Slack's format. Projects cannot answer yet. The main project is [domainwarden/domainwarden](https://github.com/domainwarden/domainwarden).
 
