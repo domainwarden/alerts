@@ -4,7 +4,7 @@
 
 ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **Status:** planned. There is no code or data here yet. Work starts when the main tool can list changes between two snapshots. The main project is [domainwarden/domainwarden](https://github.com/domainwarden/domainwarden).
+> **Status:** the program works with one kind of channel, a webhook in Slack's format. Projects cannot answer yet. The main project is [domainwarden/domainwarden](https://github.com/domainwarden/domainwarden).
 
 ## Why this exists
 
