@@ -2,7 +2,7 @@
 
 **Tells a Stellar project quickly when its own web address changes.**
 
-![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/domainwarden/alerts/actions/workflows/ci.yml/badge.svg)](https://github.com/domainwarden/alerts/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the program works with one kind of channel, a webhook in Slack's format. Projects cannot answer yet. The main project is [domainwarden/domainwarden](https://github.com/domainwarden/domainwarden).
 
@@ -105,6 +105,15 @@ internal/sample/     invented results, the same as domainwarden's own sample
 ```
 
 The level of a change comes from domainwarden. This program never changes it.
+
+## Tests
+
+```bash
+go vet ./...
+go test -race ./...
+```
+
+The tests use a local test server. They never contact Slack. GitHub also checks that the sample here equals the sample of the main tool.
 
 ## Roadmap
 
